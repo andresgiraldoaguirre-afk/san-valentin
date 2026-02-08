@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Hey María Fernanda 💖</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    /* ❤️ Corazones flotando */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+    }
+
+    /* 🎉 Confeti */
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      top: -10px;
+      animation: confettiFall 3s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-pink-300 flex items-center justify-center px-4">
+
+  <!-- PANTALLA 1 -->
+  <div id="pregunta" class="bg-white rounded-3xl shadow-xl p-6 sm:p-8 max-w-sm w-full text-center z-10">
+    <h1 class="text-2xl sm:text-3xl font-bold mb-2">
+      Hey María Fernanda ❤️
+    </h1>
+
+    <p class="mb-6 text-gray-600">
+      Carlos tiene una pregunta...
+    </p>
+
+    <div class="bg-pink-100 rounded-xl p-4 mb-6 text-lg">
+      ¿Quieres ser mi San Valentín?
+    </div>
+
+    <div class="flex justify-center gap-4 flex-wrap">
+      <button
+        id="si"
+        onclick="aceptar()"
+        class="bg-black text-white px-6 py-3 rounded-full text-lg font-semibold transition-transform duration-300 min-h-[48px]"
+      >
+        Sí 💖
+      </button>
+
+      <button
+        id="no"
+        onclick="rechazar()"
+        class="bg-gray-200 px-6 py-3 rounded-full text-lg font-semibold transition-transform duration-300 min-h-[48px]"
+      >
+        No 😢
+      </button>
+    </div>
+  </div>
+
+  <!-- PANTALLA 2 -->
+  <div id="carta" class="hidden bg-white rounded-3xl shadow-xl p-6 sm:p-8 max-w-md w-full text-center z-10">
+    <h2 class="text-2xl font-bold text-pink-600 mb-4">💌 Para ti</h2>
+
+    <p class="text-gray-800 text-lg leading-relaxed">
+      <strong>Mi princesa hermosa</strong>, me alegra que dijiste que sí.
+      Nos vemos el 14 de febrero después de mi parcial, JAJAJAJAJA.
+      <br><br>
+      Esta página la creé para ti y nadie más la tiene, y quiero decirte que
+      me encantas muchooooo y te amoooo con todo mi corazón.
+      Para mí, eres la mujer más preciosa y hermosa de todo el mundo,
+      nunca vayas a pensar lo contrario.
+      <br><br>
+      Y bueno, nos vemos este 14, ya es oficial. 💖
+    </p>
+  </div>
+
+  <script>
+    // 🔁 Reinicio total
+    window.onload = () => {
+      localStorage.clear();
+      crearCorazones();
+    };
+
+    let scaleSi = 1;
+    let scaleNo = 1;
+
+    function aceptar() {
+      document.getElementById("pregunta").classList.add("hidden");
+      document.getElementById("carta").classList.remove("hidden");
+      lanzarConfeti();
+    }
+
+    function rechazar() {
+      scaleSi += 0.2;
+      scaleNo -= 0.15;
+      if (scaleNo < 0.5) scaleNo = 0.5;
+
+      document.getElementById("si").style.transform = `scale(${scaleSi})`;
+      document.getElementById("no").style.transform = `scale(${scaleNo})`;
+    }
+
+    /* ❤️ Corazones */
+    function crearCorazones() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = 16 + Math.random() * 20 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+      }, 600);
+    }
+
+    /* 🎉 Confeti */
+    function lanzarConfeti() {
+      for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 80%, 60%)`;
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>
